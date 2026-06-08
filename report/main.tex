@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{longtable}
+
+\graphicspath{{figures/}}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    columns=fullflexible,
+    frame=single
+}
+
+\newcommand{\placeholderfigure}[3]{
+\begin{figure}[H]
+    \centering
+    \IfFileExists{figures/#2}{
+        \includegraphics[width=0.88\textwidth]{#2}
+    }{
+        \fbox{
+            \begin{minipage}[c][2.15in][c]{0.88\textwidth}
+                \centering
+                \textbf{Placeholder: #1}\\[0.5em]
+                Add image file: \texttt{#2}
+            \end{minipage}
+        }
+    }
+    \caption{#3}
+    \label{fig:#1}
+\end{figure}
+}
+
+\title{ENGS 128 Final Project: Processor-Controlled Real-Time Audio Effects Processor}
+\author{
+Bob Moriasi\\
+\href{https://github.com/bobbrysonn/engs128-lab-final}{github.com/bobbrysonn/engs128-lab-final}
+}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+This project implements a processor-controlled real-time audio effects processor on the Zybo Z7-20. The design starts from the Lab 3 streaming audio DSP system and adds a new PS/PL control layer and a custom programmable effects block. Audio samples are still processed in real time in programmable logic, while the Zynq processing system runs a Vitis UART menu that configures FIR filters and audio effect parameters through AXI Lite registers. The final system can play either a DDS-generated test tone or live audio from the codec input, then pass the stream through selectable FIR filters, distortion or gain, BRAM-backed echo, and tremolo before returning it to the codec DAC and headphone output.
+
+At a high level, the system is controlled as:
+
+\begin{center}
+\texttt{Zynq PS UART menu -> AXI Lite effect registers -> PL audio effects}
+\end{center}
+
+The real-time audio datapath is:
+
+\begin{center}
+\texttt{DDS or Codec ADC -> I2S/AXIS wrapper -> FIFO -> FIR -> Effects -> FIFO -> I2S Tx -> Codec DAC}
+\end{center}
+
+This report documents the system architecture, source organization, custom hardware blocks, software control interface, simulation results, implementation results, and design reflections.
+
+\section{Repository Organization}
+
+The submitted GitHub repository contains the Vivado hardware sources, Vitis software sources, constraints, simulation testbench, and supporting scripts needed to reproduce the design. The repository README documents the folder layout and identifies the main custom source files, including \texttt{effect\_control\_axi.vhd}, \texttt{axis\_audio\_effects\_wrapper.vhd}, \texttt{tb\_axis\_audio\_effects\_wrapper.vhd}, \texttt{constraints.xdc}, and the Vitis \texttt{main.c} application.
+
+\section{System Architecture}
+
+\subsection{High-Level Block Design}
+
+\placeholderfigure{high-level-system-block-diagram}{final_high_level_block_diagram.png}{High-level system block diagram showing the processor-controlled configuration path and the real-time AXI Stream audio path from DDS or codec input to codec output.}
+
+\placeholderfigure{vivado-block-design}{final_vivado_block_design.png}{Vivado block design for the implemented system, including the Zynq PS, AXI interconnect, codec configuration path, DDS source, I2S wrapper, FIR wrapper, effects wrapper, and stream FIFOs.}
+
+The final system has two major flows. The first is a low-bandwidth control flow from the processor to the programmable logic. The user enters settings in a serial terminal, the Vitis application validates and clamps those settings, and the processor writes them to memory-mapped AXI Lite registers. The second is the high-throughput audio sample flow. Audio samples move continuously through the programmable logic using AXI Stream handshakes.
+
+\texttt{SW3} remains useful in debugging:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Switch & Value & Function \\
+\midrule
+\texttt{SW3} & 0 & DDS-generated audio source \\
+\texttt{SW3} & 1 & Codec ADC / live audio input source \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In Lab 3, \texttt{SW0}, \texttt{SW1}, and \texttt{SW2} controlled FIR selection and FIR enable directly. In the final project those controls were moved to the processor through the AXI Lite effect control block. This is vital because the processor now controls hardware filtering and effects through software.
+
+\subsection{Data Format}
+
+The audio stream uses 32-bit AXI Stream words, but the audio sample is treated as a signed 24-bit two's-complement value in \texttt{tdata[23:0]}. The upper bits are not the primary audio value.
+
+The stream preserves the Lab 3 stereo convention. The \texttt{tlast} signal is forwarded through the effects wrapper and acts as the sample marker used by the surrounding audio logic.
+
+\section{Processor-Controlled Register Interface}
+
+\subsection{AXI Lite Effect Control Block}
+
+\placeholderfigure{effect-control-paper-design}{effect_control_axi_paper_design.png}{Paper design for the AXI Lite effect control block. The processor writes the register bank over AXI Lite, and decoded register fields drive FIR selection, effect selection, gain, clipping threshold, delay length, wet mix, and feedback.}
+
+\placeholderfigure{effect-control-rtl-schematic}{effect_control_axi_elaborated_schematic.png}{Vivado schematic view of \texttt{effect\_control\_axi} in the block design. This view shows how the AXI Lite control block connects to the processor and exports control signals to the FIR and effects hardware.}
+
+The \texttt{effect\_control\_axi} block exposes memory-mapped registers to the Zynq processor. The block is connected into the Vivado block design through AXI Lite and was assigned the base address:
+
+\begin{center}
+\texttt{0x43C10000}
+\end{center}
+
+During hardware testing the UART program printed:
+
+\begin{lstlisting}
+DDS base    : 0x43C00000
+Effect base : 0x43C10000
+\end{lstlisting}
+
+\subsection{Register Map}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Register & Field & Function \\
+\midrule
+\texttt{reg0 CONTROL} & bit 0 & FIR enable \\
+ & bits 2:1 & FIR select: LPF, HPF, BPF, BSF \\
+ & bits 5:3 & Effect select: passthrough, distortion, echo, tremolo \\
+ & bit 8 & Global effect enable \\
+\texttt{reg1 GAIN\_Q2\_14} & bits 31:0 & Fixed-point gain. \texttt{0x4000} represents 1.0x. \\
+\texttt{reg2 CLIP\_THRESHOLD} & bits 23:0 & Signed 24-bit clipping threshold. \\
+\texttt{reg3 DELAY\_SAMPLES} & bits 15:0 & Echo delay length in audio samples. \\
+\texttt{reg4 MIX\_FEEDBACK} & bits 15:0 & Wet mix or tremolo depth in Q1.15. \\
+ & bits 31:16 & Feedback or tremolo rate step in Q1.15-style units. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sane reset defaults chosen are: FIR disabled, effect mode set to passthrough, global effect enable cleared, gain set to 1.0x, clipping threshold set near full-scale, delay set to a safe initial value, and mix/feedback cleared.
+
+\section{Audio Effects Hardware}
+
+\subsection{Effects Wrapper Overview}
+
+\placeholderfigure{effects-wrapper-paper-design}{axis_audio_effects_wrapper_paper_design.png}{Paper design for \texttt{axis\_audio\_effects\_wrapper}. The diagram shows the AXI Stream input path, parameter latch, passthrough, distortion, BRAM echo, tremolo, effect-mode mux, saturation, and output packing.}
+
+\placeholderfigure{effects-wrapper-rtl-schematic}{axis_audio_effects_wrapper_elaborated_schematic.png}{Vivado elaborated RTL schematic for \texttt{axis\_audio\_effects\_wrapper}. The generated schematic expands the arithmetic, muxing, and XPM memory into lower-level implementation logic.}
+
+The \texttt{axis\_audio\_effects\_wrapper} block is the main custom DSP block added for the final project. It sits after the FIR wrapper and before the output FIFO:
+
+\begin{center}
+\texttt{FIFO -> FIR wrapper -> audio effects wrapper -> FIFO}
+\end{center}
+
+The block supports four modes:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Effect select & Mode & Behavior \\
+\midrule
+\texttt{0} & Passthrough & Output sample equals input sample. \\
+\texttt{1} & Distortion/gain & Multiply by gain, then clip to threshold. \\
+\texttt{2} & Echo/delay & Mix current sample with delayed BRAM sample. \\
+\texttt{3} & Tremolo & Modulate sample amplitude with a low-frequency gain. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The wrapper preserves AXI Stream handshaking and passes \texttt{tstrb} and \texttt{tlast} through with the processed sample. Arithmetic is saturated instead of wrapping so that overflow does not turn a large positive audio sample into a negative one or vice versa.
+
+\subsection{Passthrough Mode}
+
+Passthrough mode is used when effects are disabled or when \texttt{effect\_select = 0}. This mode proves the effects wrapper can be inserted into the stream without changing the normal audio path. It also provides a baseline for hardware testing with both DDS and live input.
+
+\subsection{Distortion and Gain}
+
+The distortion effect applies a fixed-point gain and then clamps the result:
+
+\begin{align}
+x_\text{scaled} &= x_\text{in} \cdot \text{gain} \\
+x_\text{out} &= \text{clamp}(x_\text{scaled}, -T, +T)
+\end{align}
+
+where \texttt{gain} is a Q2.14 value and \(T\) is the clipping threshold. A gain value of \texttt{0x4000} gives 1.0x, \texttt{0x8000} gives 2.0x, and larger values increase the drive into the clipper. Lowering the threshold makes the clipping more audible.
+
+\subsection{BRAM Echo}
+
+The echo effect uses a circular delay line implemented with XPM block RAM. The final hardware uses a delay address width of 14 bits:
+
+\begin{center}
+\texttt{DELAY\_ADDR\_WIDTH = 14, DELAY\_DEPTH = 16384 samples}
+\end{center}
+
+Separate delay memories are used for the stereo channels. Conceptually, the echo path is:
+
+\begin{align}
+y[n] &= x[n] + \text{wet} \cdot d[n] \\
+w[n] &= x[n] + \text{feedback} \cdot d[n]
+\end{align}
+
+where \(d[n]\) is the delayed sample read from BRAM, \(y[n]\) is the output sample, and \(w[n]\) is the value written back into the delay line. The design clamps delay length to the implemented memory depth, suppresses invalid startup samples while the buffer fills, and saturates the mixed output.
+
+At a 48 kHz sample rate, 16384 samples provides approximately:
+
+\begin{equation}
+\frac{16384}{48000} \approx 0.341\ \text{s}
+\end{equation}
+
+This is long enough to produce an audible echo, especially with live input, speech, snaps, taps, or percussive sounds.
+
+\subsection{Tremolo}
+
+The tremolo effect implements smooth amplitude modulation:
+
+\begin{equation}
+y[n] = x[n] \cdot g[n]
+\end{equation}
+
+where \(g[n]\) is a low-frequency varying gain. The final version uses a smoother, conventional tremolo behavior rather than a hard on and off gate. The wet-mix register is reused as tremolo depth, and the feedback register is reused as the modulation rate step. This reuse kept the AXI Lite register map compact while still adding a distinct fourth effect.
+
+\section{Software Control}
+
+\placeholderfigure{uart-menu-screenshot}{uart_menu_screenshot.png}{Serial terminal screenshot of the Lab 4 UART menu. The processor uses this interface to configure DDS frequency, FIR mode, effect mode, gain, clipping threshold, echo delay, wet mix, feedback, and tremolo parameters.}
+
+The Vitis application initializes the codec and then presents a UART menu. The processor still controls the DDS phase increments, but now it also writes the new AXI Lite effect registers. The final menu includes:
+
+\begin{lstlisting}
+1. Set DDS phase increment
+2. Select FIR filter (0 LPF, 1 HPF, 2 BPF, 3 BSF)
+3. Enable/disable FIR
+4. Select effect (0 passthrough, 1 distortion/gain, 2 echo, 3 tremolo)
+5. Set gain Q2.14 (0x4000 = 1.0x)
+6. Set clip threshold (1 to 8388607)
+7. Set delay length in samples (0 to 16383)
+8. Set wet mix and feedback Q1.15 (0 to 32767)
+9. Set smooth tremolo depth and rate step
+p. Print current settings
+r. Reset to bypass defaults
+q. Quit
+\end{lstlisting}
+
+The software validates user input, rejects non-numeric entries, clamps out-of-range values, writes the appropriate register, and prints the interpreted value back to the terminal. This makes the processor act as the user-facing control interface while the PL performs the actual real-time signal processing.
+
+\section{Simulation}
+
+\subsection{Simulation Strategy}
+
+The final-project-specific simulation focuses on \texttt{axis\_audio\_effects\_wrapper}, because this block contains the main new DSP logic and the highest-risk behavior: fixed-point arithmetic, saturation, delay memory, mode switching, and AXI Stream handshaking. Earlier labs had already tested the I2S, FIFO, DDS, and FIR building blocks. Therefore, the new testbench verifies the new custom effects block rather than re-simulating every inherited module from scratch.
+
+The testbench instantiates the same effects wrapper RTL used in hardware, but reduces the delay address width to 4 bits so that a short echo delay is visible in a compact waveform. The implemented hardware uses \texttt{DELAY\_ADDR\_WIDTH = 14}.
+
+\subsection{Test Cases}
+
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.70\textwidth}}
+\toprule
+Test & Purpose \\
+\midrule
+Passthrough & Confirms that signed 24-bit samples and \texttt{tlast} pass through unchanged when effects are disabled. \\
+Distortion & Confirms that 2.0x gain with a threshold of 1000 clips positive and negative samples instead of wrapping. \\
+Echo & Confirms that an input impulse reappears after the programmed delay with wet-mix scaling. \\
+Tremolo & Confirms that repeated input samples are amplitude modulated over successive samples. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final simulation completed with no assertion failures. The relevant log messages were:
+
+\begin{lstlisting}
+Note: TEST 1: passthrough keeps signed sample and tlast unchanged
+Note: TEST 2: distortion clips amplified samples instead of wrapping
+Note: TEST 3: echo produces a delayed wet impulse
+Note: TEST 4: tremolo modulates the amplitude over successive samples
+Note: tremolo parameter latch sample drained
+Note: All axis_audio_effects_wrapper simulation checks passed
+$finish called at time : 732 ns
+\end{lstlisting}
+
+\subsection{Annotated Waveform}
+
+\placeholderfigure{effects-simulation-waveform}{annotated_axis_audio_effects_waveform.png}{Annotated simulation waveform for \texttt{axis\_audio\_effects\_wrapper}. The trace steps through passthrough, distortion clipping, echo delay, and tremolo while preserving AXI Stream handshaking and \texttt{tlast}. Values are shown in hex; audio samples are signed 24-bit two's-complement values stored in \texttt{tdata[23:0]}.}
+
+The waveform is organized into four sections. In passthrough mode, the sample \texttt{0x0012345} exits unchanged. In distortion mode, a gain of 2.0x and clip threshold of 1000 cause the output to saturate at the threshold rather than wrap. In echo mode, a sample of 4000 is followed two samples later by a wet delayed output of 2000, because the simulated wet mix is 0.5. In tremolo mode, repeated input samples are output with changing amplitude, demonstrating time-varying modulation rather than static gain.
+
+\section{Hardware Validation}
+
+The hardware was tested incrementally. First, the copied Lab 3 baseline was verified so that later bugs would not be confused with project-copy or wrapper-generation issues. Next, the AXI Lite control block was added and used to control FIR enable and filter selection from the UART menu. Then the effects wrapper was inserted after the FIR wrapper and before the output FIFO. Each effect was tested with DDS audio and live codec input.
+
+\begin{center}
+\begin{tabular}{p{0.22\textwidth}p{0.32\textwidth}p{0.34\textwidth}}
+\toprule
+Feature & Test method & Observed result \\
+\midrule
+DDS source & \texttt{SW3 = 0}, change phase increment from UART & Output pitch changed as expected. \\
+Live audio source & \texttt{SW3 = 1}, feed audio through codec input & Audio passed through to headphones/speaker. \\
+FIR filters & Enable FIR and select LPF/HPF/BPF/BSF from UART & Filter response changed audibly without using \texttt{SW0}-\texttt{SW2}. \\
+Distortion & Select effect 1, increase gain, lower clip threshold & Audio became louder and then clipped/distorted. \\
+Tremolo & Select effect 3, high depth, moderate rate & Steady DDS tone had audible amplitude modulation. \\
+Echo & Select effect 2, delay near 12000 to 16383 samples, set wet mix and feedback & Live input produced a clear repeated echo. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The BRAM echo was the most important final hardware test. The first echo implementation that I demonstrated in class used too little storage, making the effect subtle. The final XPM BRAM implementation increased delay depth to 16384 samples, allowing delay times of roughly 250 to 341 ms for common settings at 48 kHz. The final hardware version was tested successfully and the echo was truly noticeable.
+
+\section{Implementation Results}
+
+\placeholderfigure{synthesis-messages}{final_synthesis_messages.png}{Vivado synthesis Messages panel with Info messages hidden. The remaining messages were reviewed and did not prevent successful implementation.}
+
+The synthesis run produced many warnings, but the important categories were reviewed. Several messages are Vivado environment or generated-IP messages, including the board-file warning, missing compiled-library path warning, protocol-instance warning, and repeated out-of-context synthesis messages. These do not indicate incorrect custom audio logic. Other warnings are expected consequences of the block design: some optional IP ports are unconnected, several generated constants or debug outputs have no load, and Vivado trims unused registers or narrows logic when only part of a bus is required. For example, the DDS phase increment storage is trimmed because the DDS lookup table uses fewer phase bits than the full 32-bit AXI register.
+
+The warnings related to the effects wrapper were also checked. Vivado reports removed unused sequential elements, unused XPM memory side ports such as \texttt{sleep}, and a floorplanning warning because the cell contains many primitives. These are not functional errors. The BRAM echo still synthesized into block memory, and the final hardware test confirmed that the delay effect worked. The one synthesis critical warning shown is associated with constraints referencing generated or optimized hierarchy; this affected constraint matching, not RTL correctness, and the final routed timing report still closed timing.
+
+\placeholderfigure{implementation-messages}{final_implementation_messages.png}{Vivado implementation Messages panel with Info messages hidden. The final implementation completed without timing or bitstream-generation failures.}
+
+The implementation warnings were mainly constraint and clock-buffer messages. Vivado removed a redundant input buffer on the clock wizard input and ignored an \texttt{IBUF\_LOW\_PWR} property because the constrained net was no longer directly connected to a top-level port after clocking IP insertion. This is a common result of using generated clocking infrastructure and did not prevent the clock network from routing. The remaining route-design warning asked for a bus-skew report because bus-skew constraints exist in the design; however, no setup or hold timing failures were reported in the final routed timing summary.
+
+\placeholderfigure{timing-summary}{final_timing_summary.png}{Final routed timing summary. The implemented design met timing with positive setup and hold slack.}
+
+\placeholderfigure{utilization-summary}{final_utilization_summary.png}{Final placed utilization summary. The BRAM-backed echo delay line is visible in the block RAM utilization.}
+
+The final implementation produced a bitstream successfully and exported hardware. The routed timing summary reported positive slack:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Timing metric & Value & Interpretation \\
+\midrule
+WNS & 0.268 ns & Worst negative setup slack is positive, so setup timing met. \\
+TNS & 0.000 ns & No total negative setup slack. \\
+WHS & 0.016 ns & Worst hold slack is positive, so hold timing met. \\
+THS & 0.000 ns & No total negative hold slack. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final placed utilization was:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Resource & Used & Available & Utilization \\
+\midrule
+Slice LUTs & 9064 & 53200 & 17.04\% \\
+Slice Registers & 11927 & 106400 & 11.21\% \\
+Block RAM Tile & 58 & 140 & 41.43\% \\
+RAMB36/FIFO & 53 & 140 & 37.86\% \\
+RAMB18 & 10 & 280 & 3.57\% \\
+DSPs & 14 & 220 & 6.36\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The most resource-intensive part of the final project is the BRAM echo, since it requires two stereo delay memories deep enough to produce an audible delay. This is visible in the increase to 58 block RAM tiles. DSP usage remains low at 14 of 220, because the fixed-point gain, mixing, FIR IP, and tremolo arithmetic do not exhaust the available DSP resources.
+
+\section{Discussion}
+
+\subsection{Methods}
+
+The project was developed incrementally. The first step was to preserve the working Lab 3 system and confirm that DDS, live audio input, FIR filtering, and source selection still worked after copying the project into the Lab 4 folder. This baseline mattered because the final design reused many Lab 3 components. Once the baseline was stable, the project added the AXI Lite effect control block so that the processor could control FIR enable and FIR selection. After that, the audio effects wrapper was inserted into the stream path and first tested in passthrough mode to confirm that the added block did not break audio.
+
+The effects were then added one at a time. Distortion \& gain was implemented first because it is a local sample-by-sample operation. Tremolo was added as another streaming operation with internal modulation state. Echo was added last because it required memory, address control, stereo-channel handling, valid startup behavior, and timing closure through a larger datapath.
+
+\subsection{Challenges and Resolutions}
+
+One challenge was block design integration. Edits to the Vivado block design can leave stale wrappers or stale exported hardware if the wrapper, bitstream, and Vitis platform are not regenerated in the right order. During the project, this showed up when a bitstream in the Vitis workspace was older than the latest Vivado build. The resolution was to rebuild the bitstream, export updated hardware, and update the bitstream used by Vitis.
+
+The echo effect also required iteration. The initial short 2048-sample delay was technically working but produced only a short slapback or comb-filter effect at typical audio sample rates. A distinct echo needs a delay closer to 100 to 500 ms. The final design therefore changed the echo delay line to use XPM block RAM with 16384 samples of storage, which produced a much clearer audible echo while still meeting timing.
+
+\subsection{Results}
+
+The final system met the project goal. The Zybo receives control commands through UART, the processor writes AXI Lite registers, and the programmable logic applies real-time audio processing to DDS or live codec input. FIR filter selection, distortion, tremolo, and BRAM-backed echo all worked in hardware. The design also met timing and used a reasonable fraction of the FPGA resources.
+
+No critical timing failures remained in the final implementation. Remaining Vivado messages should be reviewed in the report screenshots, but the final routed timing report shows positive setup and hold slack. The resource utilization is consistent with the design: BRAM use is the largest percentage because the final echo line trades memory for a more audible delay.
+
+\subsection{Reflection}
+
+The most important lesson from this project was how to divide responsibility between the processor and programmable logic. The processor is excellent for menu control, register writes, and human interaction. The programmable logic is the right place for deterministic per-sample audio processing. AXI Lite and AXI Stream make that split practical: AXI Lite carries slow control settings, while AXI Stream carries the continuous real-time audio samples.
+
+If I were to continue the project, I would add either a physical control interface or a more advanced time-domain effect. A joystick or buttons could control pitch bend or modulation depth in real time. A true pitch shifter would be more complex than the current effects because it requires variable-rate delay reading or resampling, but it would be a natural next extension now that the project has a working BRAM delay line and processor-controlled parameters.
+
+\section{Conclusion}
+
+This final project extends the Lab 3 audio DSP system into a processor-controlled FPGA audio effects processor. The design adds a custom AXI Lite control block, moves FIR control into software, inserts a custom AXI Stream effects block, and implements passthrough, distortion \& gain, BRAM echo, and tremolo. A simulation verifies the new effects wrapper, and hardware testing confirms that the final system works with both DDS-generated and live audio sources. The implemented design meets timing, exports successfully to Vitis, and demonstrates meaningful PS/PL integration for real-time audio processing.
+
+\end{document}

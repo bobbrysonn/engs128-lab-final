@@ -1,0 +1,38 @@
+# Vivado/Vitis generated outputs
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.wcfg
+*.bit
+*.hwh
+*.xsa
+*.runs/
+*.cache/
+*.gen/
+*.ip_user_files/
+xsim.dir/
+
+# Vitis/Eclipse workspace metadata and generated build files
+.metadata/
+Debug/
+Release/
+_ide/
+.settings/
+.project
+.cproject
+*.elf
+*.map
+*.o
+*.d
+
+# Generated Vitis application boilerplate not needed for source review
+sdk/lscript.ld
+sdk/Xilinx.spec
+sdk/README.txt
+
+# OS/editor files
+Thumbs.db
+.DS_Store
+*.swp

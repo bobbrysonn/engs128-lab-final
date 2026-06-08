@@ -1,0 +1,438 @@
+<svg data-final-padded="true" viewBox="0 0 1687 1163" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:s="https://github.com/nturley/netlistsvg" width="1687" height="1163">
+  <rect width="100%" height="100%" fill="white"/>
+  <g transform="translate(230, 90)">
+  <style>svg {
+    stroke:#000;
+    fill:none;
+  }
+  text {
+    fill:#000;
+    stroke:none;
+    font-size:10px;
+    font-weight: bold;
+    font-family: "Courier New", monospace;
+  }
+  .nodelabel {
+    text-anchor: middle;
+  }
+  .inputPortLabel {
+    text-anchor: end;
+  }
+  .splitjoinBody {
+    fill:#000;
+  }</style>
+  <g s:type="generic" transform="translate(197,760.5)" s:width="30" s:height="40" id="cell_axi_write_channel">
+    <text x="15" y="-4" class="nodelabel cell_axi_write_channel" s:attribute="ref">AXI Lite write handshake</text>
+    <rect width="30" height="140" s:generic="body" class="cell_axi_write_channel"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_axi_write_channel~AWADDR">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_write_channel">AWADDR</text>
+    </g>
+    <g transform="translate(0,30)" s:x="0" s:y="10" s:pid="in0" id="port_axi_write_channel~AWVALID">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_write_channel">AWVALID</text>
+    </g>
+    <g transform="translate(0,50)" s:x="0" s:y="10" s:pid="in0" id="port_axi_write_channel~WDATA">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_write_channel">WDATA</text>
+    </g>
+    <g transform="translate(0,70)" s:x="0" s:y="10" s:pid="in0" id="port_axi_write_channel~WSTRB">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_write_channel">WSTRB</text>
+    </g>
+    <g transform="translate(0,90)" s:x="0" s:y="10" s:pid="in0" id="port_axi_write_channel~WVALID">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_write_channel">WVALID</text>
+    </g>
+    <g transform="translate(0,110)" s:x="0" s:y="10" s:pid="in0" id="port_axi_write_channel~BREADY">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_write_channel">BREADY</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_axi_write_channel~AWREADY">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_write_channel">AWREADY</text>
+    </g>
+    <g transform="translate(30,30)" s:x="30" s:y="10" s:pid="out0" id="port_axi_write_channel~WREADY">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_write_channel">WREADY</text>
+    </g>
+    <g transform="translate(30,50)" s:x="30" s:y="10" s:pid="out0" id="port_axi_write_channel~BVALID">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_write_channel">BVALID</text>
+    </g>
+    <g transform="translate(30,70)" s:x="30" s:y="10" s:pid="out0" id="port_axi_write_channel~write_addr">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_write_channel">write_addr</text>
+    </g>
+    <g transform="translate(30,90)" s:x="30" s:y="10" s:pid="out0" id="port_axi_write_channel~write_data">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_write_channel">write_data</text>
+    </g>
+    <g transform="translate(30,110)" s:x="30" s:y="10" s:pid="out0" id="port_axi_write_channel~write_strobe">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_write_channel">write_strobe</text>
+    </g>
+    <g transform="translate(30,130)" s:x="30" s:y="10" s:pid="out0" id="port_axi_write_channel~write_enable">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_write_channel">write_enable</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(911.875,306.5)" s:width="30" s:height="40" id="cell_axi_read_channel">
+    <text x="15" y="-4" class="nodelabel cell_axi_read_channel" s:attribute="ref">AXI Lite read handshake</text>
+    <rect width="30" height="100" s:generic="body" class="cell_axi_read_channel"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_axi_read_channel~ARADDR">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_read_channel">ARADDR</text>
+    </g>
+    <g transform="translate(0,30)" s:x="0" s:y="10" s:pid="in0" id="port_axi_read_channel~ARVALID">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_read_channel">ARVALID</text>
+    </g>
+    <g transform="translate(0,50)" s:x="0" s:y="10" s:pid="in0" id="port_axi_read_channel~RREADY">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_read_channel">RREADY</text>
+    </g>
+    <g transform="translate(0,70)" s:x="0" s:y="10" s:pid="in0" id="port_axi_read_channel~read_data">
+      <text x="-3" y="-4" class="inputPortLabel cell_axi_read_channel">read_data</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_axi_read_channel~ARREADY">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_read_channel">ARREADY</text>
+    </g>
+    <g transform="translate(30,30)" s:x="30" s:y="10" s:pid="out0" id="port_axi_read_channel~RDATA">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_read_channel">RDATA</text>
+    </g>
+    <g transform="translate(30,50)" s:x="30" s:y="10" s:pid="out0" id="port_axi_read_channel~RVALID">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_read_channel">RVALID</text>
+    </g>
+    <g transform="translate(30,70)" s:x="30" s:y="10" s:pid="out0" id="port_axi_read_channel~read_addr">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_read_channel">read_addr</text>
+    </g>
+    <g transform="translate(30,90)" s:x="30" s:y="10" s:pid="out0" id="port_axi_read_channel~read_enable">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_axi_read_channel">read_enable</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(422,798)" s:width="30" s:height="40" id="cell_address_decode">
+    <text x="15" y="-4" class="nodelabel cell_address_decode" s:attribute="ref">register address decode</text>
+    <rect width="30" height="40" s:generic="body" class="cell_address_decode"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_address_decode~write_addr">
+      <text x="-3" y="-4" class="inputPortLabel cell_address_decode">write_addr</text>
+    </g>
+    <g transform="translate(0,30)" s:x="0" s:y="10" s:pid="in0" id="port_address_decode~read_addr">
+      <text x="-3" y="-4" class="inputPortLabel cell_address_decode">read_addr</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_address_decode~reg_select">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_address_decode">reg_select</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(622,840.5)" s:width="30" s:height="40" id="cell_register_bank">
+    <text x="15" y="-4" class="nodelabel cell_register_bank" s:attribute="ref">5x32 control register bank</text>
+    <rect width="30" height="120" s:generic="body" class="cell_register_bank"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_register_bank~write_data">
+      <text x="-3" y="-4" class="inputPortLabel cell_register_bank">write_data</text>
+    </g>
+    <g transform="translate(0,30)" s:x="0" s:y="10" s:pid="in0" id="port_register_bank~write_strobe">
+      <text x="-3" y="-4" class="inputPortLabel cell_register_bank">write_strobe</text>
+    </g>
+    <g transform="translate(0,50)" s:x="0" s:y="10" s:pid="in0" id="port_register_bank~write_enable">
+      <text x="-3" y="-4" class="inputPortLabel cell_register_bank">write_enable</text>
+    </g>
+    <g transform="translate(0,70)" s:x="0" s:y="10" s:pid="in0" id="port_register_bank~reg_select">
+      <text x="-3" y="-4" class="inputPortLabel cell_register_bank">reg_select</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_register_bank~reg0_CONTROL">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_register_bank">reg0_CONTROL</text>
+    </g>
+    <g transform="translate(30,30)" s:x="30" s:y="10" s:pid="out0" id="port_register_bank~reg1_GAIN">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_register_bank">reg1_GAIN</text>
+    </g>
+    <g transform="translate(30,50)" s:x="30" s:y="10" s:pid="out0" id="port_register_bank~reg2_CLIP">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_register_bank">reg2_CLIP</text>
+    </g>
+    <g transform="translate(30,70)" s:x="30" s:y="10" s:pid="out0" id="port_register_bank~reg3_DELAY">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_register_bank">reg3_DELAY</text>
+    </g>
+    <g transform="translate(30,90)" s:x="30" s:y="10" s:pid="out0" id="port_register_bank~reg4_MIX_FEEDBACK">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_register_bank">reg4_MIX_FEEDBACK</text>
+    </g>
+    <g transform="translate(30,110)" s:x="30" s:y="10" s:pid="out0" id="port_register_bank~read_mux_data">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_register_bank">read_mux_data</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(908,546.5)" s:width="30" s:height="40" id="cell_control_decode">
+    <text x="15" y="-4" class="nodelabel cell_control_decode" s:attribute="ref">CONTROL bit decode</text>
+    <rect width="30" height="80" s:generic="body" class="cell_control_decode"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_control_decode~reg0_CONTROL">
+      <text x="-3" y="-4" class="inputPortLabel cell_control_decode">reg0_CONTROL</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_control_decode~fir_enable">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_control_decode">fir_enable</text>
+    </g>
+    <g transform="translate(30,30)" s:x="30" s:y="10" s:pid="out0" id="port_control_decode~fir_select">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_control_decode">fir_select</text>
+    </g>
+    <g transform="translate(30,50)" s:x="30" s:y="10" s:pid="out0" id="port_control_decode~effect_enable">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_control_decode">effect_enable</text>
+    </g>
+    <g transform="translate(30,70)" s:x="30" s:y="10" s:pid="out0" id="port_control_decode~effect_select">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_control_decode">effect_select</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(909.5,674.5)" s:width="30" s:height="40" id="cell_gain_register_output">
+    <text x="15" y="-4" class="nodelabel cell_gain_register_output" s:attribute="ref">GAIN_Q2_14 output</text>
+    <rect width="30" height="20" s:generic="body" class="cell_gain_register_output"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_gain_register_output~reg1_GAIN">
+      <text x="-3" y="-4" class="inputPortLabel cell_gain_register_output">reg1_GAIN</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_gain_register_output~gain_q2_14">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_gain_register_output">gain_q2_14</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(909.5,742.5)" s:width="30" s:height="40" id="cell_clip_register_output">
+    <text x="15" y="-4" class="nodelabel cell_clip_register_output" s:attribute="ref">CLIP_THRESHOLD clamp/output</text>
+    <rect width="30" height="20" s:generic="body" class="cell_clip_register_output"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_clip_register_output~reg2_CLIP">
+      <text x="-3" y="-4" class="inputPortLabel cell_clip_register_output">reg2_CLIP</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_clip_register_output~clip_threshold">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_clip_register_output">clip_threshold</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(907,810.5)" s:width="30" s:height="40" id="cell_delay_register_output">
+    <text x="15" y="-4" class="nodelabel cell_delay_register_output" s:attribute="ref">DELAY_SAMPLES clamp/output</text>
+    <rect width="30" height="20" s:generic="body" class="cell_delay_register_output"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_delay_register_output~reg3_DELAY">
+      <text x="-3" y="-4" class="inputPortLabel cell_delay_register_output">reg3_DELAY</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_delay_register_output~delay_samples">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_delay_register_output">delay_samples</text>
+    </g>
+  </g>
+  <g s:type="generic" transform="translate(919,920.5)" s:width="30" s:height="40" id="cell_mix_feedback_decode">
+    <text x="15" y="-4" class="nodelabel cell_mix_feedback_decode" s:attribute="ref">MIX_FEEDBACK split fields</text>
+    <rect width="30" height="40" s:generic="body" class="cell_mix_feedback_decode"/>
+    <g transform="translate(0,10)" s:x="0" s:y="10" s:pid="in0" id="port_mix_feedback_decode~reg4_MIX_FEEDBACK">
+      <text x="-3" y="-4" class="inputPortLabel cell_mix_feedback_decode">reg4_MIX_FEEDBACK</text>
+    </g>
+    <g transform="translate(30,10)" s:x="30" s:y="10" s:pid="out0" id="port_mix_feedback_decode~wet_mix">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_mix_feedback_decode">wet_mix</text>
+    </g>
+    <g transform="translate(30,30)" s:x="30" s:y="10" s:pid="out0" id="port_mix_feedback_decode~feedback">
+      <text x="5" y="-4" style="fill:#000; stroke:none" class="cell_mix_feedback_decode">feedback</text>
+    </g>
+  </g>
+  <g s:type="inputExt" transform="translate(12,626)" s:width="30" s:height="20" id="cell_S_AXI_AWADDR[4:0]">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_AWADDR[4:0]" s:attribute="ref">S_AXI_AWADDR[4:0]</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_AWADDR[4:0]"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="inputExt" transform="translate(12,691)" s:width="30" s:height="20" id="cell_S_AXI_AWVALID">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_AWVALID" s:attribute="ref">S_AXI_AWVALID</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_AWVALID"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,22)" s:width="30" s:height="20" id="cell_S_AXI_AWREADY">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_AWREADY" s:attribute="ref">S_AXI_AWREADY</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_S_AXI_AWREADY"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="inputExt" transform="translate(12,756)" s:width="30" s:height="20" id="cell_S_AXI_WDATA[31:0]">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_WDATA[31:0]" s:attribute="ref">S_AXI_WDATA[31:0]</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_WDATA[31:0]"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="inputExt" transform="translate(12,821)" s:width="30" s:height="20" id="cell_S_AXI_WSTRB[3:0]">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_WSTRB[3:0]" s:attribute="ref">S_AXI_WSTRB[3:0]</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_WSTRB[3:0]"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="inputExt" transform="translate(12,886)" s:width="30" s:height="20" id="cell_S_AXI_WVALID">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_WVALID" s:attribute="ref">S_AXI_WVALID</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_WVALID"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,87)" s:width="30" s:height="20" id="cell_S_AXI_WREADY">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_WREADY" s:attribute="ref">S_AXI_WREADY</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_S_AXI_WREADY"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,152)" s:width="30" s:height="20" id="cell_S_AXI_BVALID">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_BVALID" s:attribute="ref">S_AXI_BVALID</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_S_AXI_BVALID"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="inputExt" transform="translate(12,951)" s:width="30" s:height="20" id="cell_S_AXI_BREADY">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_BREADY" s:attribute="ref">S_AXI_BREADY</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_BREADY"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="inputExt" transform="translate(622,217)" s:width="30" s:height="20" id="cell_S_AXI_ARADDR[4:0]">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_ARADDR[4:0]" s:attribute="ref">S_AXI_ARADDR[4:0]</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_ARADDR[4:0]"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="inputExt" transform="translate(622,282)" s:width="30" s:height="20" id="cell_S_AXI_ARVALID">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_ARVALID" s:attribute="ref">S_AXI_ARVALID</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_ARVALID"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,217)" s:width="30" s:height="20" id="cell_S_AXI_ARREADY">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_ARREADY" s:attribute="ref">S_AXI_ARREADY</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_S_AXI_ARREADY"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,282)" s:width="30" s:height="20" id="cell_S_AXI_RDATA[31:0]">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_RDATA[31:0]" s:attribute="ref">S_AXI_RDATA[31:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_S_AXI_RDATA[31:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,347)" s:width="30" s:height="20" id="cell_S_AXI_RVALID">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_RVALID" s:attribute="ref">S_AXI_RVALID</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_S_AXI_RVALID"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="inputExt" transform="translate(622,347)" s:width="30" s:height="20" id="cell_S_AXI_RREADY">
+    <text x="15" y="-4" class="nodelabel cell_S_AXI_RREADY" s:attribute="ref">S_AXI_RREADY</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 L0,20 L15,20 L30,10 L15,0 Z" class="cell_S_AXI_RREADY"/>
+    <g s:x="28" s:y="10" s:pid="Y"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,412)" s:width="30" s:height="20" id="cell_fir_enable_o">
+    <text x="15" y="-4" class="nodelabel cell_fir_enable_o" s:attribute="ref">fir_enable_o</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_fir_enable_o"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,477)" s:width="30" s:height="20" id="cell_fir_select_o[1:0]">
+    <text x="15" y="-4" class="nodelabel cell_fir_select_o[1:0]" s:attribute="ref">fir_select_o[1:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_fir_select_o[1:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,542)" s:width="30" s:height="20" id="cell_effect_enable_o">
+    <text x="15" y="-4" class="nodelabel cell_effect_enable_o" s:attribute="ref">effect_enable_o</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_effect_enable_o"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,607)" s:width="30" s:height="20" id="cell_effect_select_o[2:0]">
+    <text x="15" y="-4" class="nodelabel cell_effect_select_o[2:0]" s:attribute="ref">effect_select_o[2:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_effect_select_o[2:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,675)" s:width="30" s:height="20" id="cell_gain_q2_14_o[31:0]">
+    <text x="15" y="-4" class="nodelabel cell_gain_q2_14_o[31:0]" s:attribute="ref">gain_q2_14_o[31:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_gain_q2_14_o[31:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,743)" s:width="30" s:height="20" id="cell_clip_threshold_o[23:0]">
+    <text x="15" y="-4" class="nodelabel cell_clip_threshold_o[23:0]" s:attribute="ref">clip_threshold_o[23:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_clip_threshold_o[23:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,811)" s:width="30" s:height="20" id="cell_delay_samples_o[15:0]">
+    <text x="15" y="-4" class="nodelabel cell_delay_samples_o[15:0]" s:attribute="ref">delay_samples_o[15:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_delay_samples_o[15:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,876)" s:width="30" s:height="20" id="cell_wet_mix_q1_15_o[15:0]">
+    <text x="15" y="-4" class="nodelabel cell_wet_mix_q1_15_o[15:0]" s:attribute="ref">wet_mix_q1_15_o[15:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_wet_mix_q1_15_o[15:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <g s:type="outputExt" transform="translate(1083,941)" s:width="30" s:height="20" id="cell_feedback_q1_15_o[15:0]">
+    <text x="15" y="-4" class="nodelabel cell_feedback_q1_15_o[15:0]" s:attribute="ref">feedback_q1_15_o[15:0]</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 L30,20 L15,20 L0,10 L15,0 Z" class="cell_feedback_q1_15_o[15:0]"/>
+    <g s:x="0" s:y="10" s:pid="A"/>
+  </g>
+  <line x1="40" x2="144" y1="636" y2="636" class="net_1"/>
+  <line x1="144" x2="144" y1="636" y2="771" class="net_1"/>
+  <line x1="144" x2="197" y1="771" y2="771" class="net_1"/>
+  <line x1="40" x2="134" y1="701" y2="701" class="net_2"/>
+  <line x1="134" x2="134" y1="701" y2="791" class="net_2"/>
+  <line x1="134" x2="197" y1="791" y2="791" class="net_2"/>
+  <line x1="40" x2="124" y1="766" y2="766" class="net_4"/>
+  <line x1="124" x2="124" y1="766" y2="811" class="net_4"/>
+  <line x1="124" x2="197" y1="811" y2="811" class="net_4"/>
+  <line x1="40" x2="197" y1="831" y2="831" class="net_5"/>
+  <line x1="40" x2="124" y1="896" y2="896" class="net_6"/>
+  <line x1="124" x2="124" y1="896" y2="851" class="net_6"/>
+  <line x1="124" x2="197" y1="851" y2="851" class="net_6"/>
+  <line x1="40" x2="134" y1="961" y2="961" class="net_9"/>
+  <line x1="134" x2="134" y1="961" y2="871" class="net_9"/>
+  <line x1="134" x2="197" y1="871" y2="871" class="net_9"/>
+  <line x1="650" x2="776" y1="227" y2="227" class="net_10"/>
+  <line x1="776" x2="776" y1="227" y2="317" class="net_10"/>
+  <line x1="776" x2="911.875" y1="317" y2="317" class="net_10"/>
+  <line x1="650" x2="766" y1="292" y2="292" class="net_11"/>
+  <line x1="766" x2="766" y1="292" y2="337" class="net_11"/>
+  <line x1="766" x2="911.875" y1="337" y2="337" class="net_11"/>
+  <line x1="650" x2="911.875" y1="357" y2="357" class="net_15"/>
+  <line x1="653" x2="796" y1="951" y2="951" class="net_46"/>
+  <line x1="796" x2="796" y1="951" y2="377" class="net_46"/>
+  <line x1="796" x2="911.875" y1="377" y2="377" class="net_46"/>
+  <line x1="228" x2="351" y1="831" y2="831" class="net_30"/>
+  <line x1="351" x2="351" y1="831" y2="808.5" class="net_30"/>
+  <line x1="351" x2="422" y1="808.5" y2="808.5" class="net_30"/>
+  <line x1="942.875" x2="1043" y1="377" y2="377" class="net_34"/>
+  <line x1="1043" x2="1043" y1="377" y2="526.5" class="net_34"/>
+  <line x1="1043" x2="341" y1="526.5" y2="526.5" class="net_34"/>
+  <line x1="341" x2="341" y1="526.5" y2="828.5" class="net_34"/>
+  <line x1="341" x2="422" y1="828.5" y2="828.5" class="net_34"/>
+  <line x1="228" x2="622" y1="851" y2="851" class="net_31"/>
+  <line x1="228" x2="622" y1="871" y2="871" class="net_32"/>
+  <line x1="228" x2="622" y1="891" y2="891" class="net_33"/>
+  <line x1="453" x2="524" y1="808.5" y2="808.5" class="net_36"/>
+  <line x1="524" x2="524" y1="808.5" y2="911" class="net_36"/>
+  <line x1="524" x2="622" y1="911" y2="911" class="net_36"/>
+  <line x1="653" x2="766" y1="851" y2="851" class="net_40"/>
+  <line x1="766" x2="766" y1="851" y2="557" class="net_40"/>
+  <line x1="766" x2="908" y1="557" y2="557" class="net_40"/>
+  <line x1="653" x2="776" y1="871" y2="871" class="net_41"/>
+  <line x1="776" x2="776" y1="871" y2="685" class="net_41"/>
+  <line x1="776" x2="909.5" y1="685" y2="685" class="net_41"/>
+  <line x1="653" x2="786" y1="891" y2="891" class="net_42"/>
+  <line x1="786" x2="786" y1="891" y2="753" class="net_42"/>
+  <line x1="786" x2="909.5" y1="753" y2="753" class="net_42"/>
+  <line x1="653" x2="806" y1="911" y2="911" class="net_43"/>
+  <line x1="806" x2="806" y1="911" y2="821" class="net_43"/>
+  <line x1="806" x2="907" y1="821" y2="821" class="net_43"/>
+  <line x1="653" x2="919" y1="931" y2="931" class="net_44"/>
+  <line x1="228" x2="311" y1="771" y2="771" class="net_3"/>
+  <line x1="311" x2="311" y1="771" y2="32" class="net_3"/>
+  <line x1="311" x2="1083" y1="32" y2="32" class="net_3"/>
+  <line x1="228" x2="321" y1="791" y2="791" class="net_7"/>
+  <line x1="321" x2="321" y1="791" y2="97" class="net_7"/>
+  <line x1="321" x2="1083" y1="97" y2="97" class="net_7"/>
+  <line x1="228" x2="331" y1="811" y2="811" class="net_8"/>
+  <line x1="331" x2="331" y1="811" y2="162" class="net_8"/>
+  <line x1="331" x2="1083" y1="162" y2="162" class="net_8"/>
+  <line x1="942.875" x2="1043" y1="317" y2="317" class="net_12"/>
+  <line x1="1043" x2="1043" y1="317" y2="227" class="net_12"/>
+  <line x1="1043" x2="1083" y1="227" y2="227" class="net_12"/>
+  <line x1="942.875" x2="1053" y1="337" y2="337" class="net_13"/>
+  <line x1="1053" x2="1053" y1="337" y2="292" class="net_13"/>
+  <line x1="1053" x2="1083" y1="292" y2="292" class="net_13"/>
+  <line x1="942.875" x2="1083" y1="357" y2="357" class="net_14"/>
+  <line x1="939" x2="1053" y1="557" y2="557" class="net_16"/>
+  <line x1="1053" x2="1053" y1="557" y2="422" class="net_16"/>
+  <line x1="1053" x2="1083" y1="422" y2="422" class="net_16"/>
+  <line x1="939" x2="1063" y1="577" y2="577" class="net_17"/>
+  <line x1="1063" x2="1063" y1="577" y2="487" class="net_17"/>
+  <line x1="1063" x2="1083" y1="487" y2="487" class="net_17"/>
+  <line x1="939" x2="1073" y1="597" y2="597" class="net_18"/>
+  <line x1="1073" x2="1073" y1="597" y2="552" class="net_18"/>
+  <line x1="1073" x2="1083" y1="552" y2="552" class="net_18"/>
+  <line x1="939" x2="1083" y1="617" y2="617" class="net_19"/>
+  <line x1="940.5" x2="1083" y1="685" y2="685" class="net_20"/>
+  <line x1="940.5" x2="1083" y1="753" y2="753" class="net_21"/>
+  <line x1="938" x2="1083" y1="821" y2="821" class="net_22"/>
+  <line x1="950" x2="1043" y1="931" y2="931" class="net_23"/>
+  <line x1="1043" x2="1043" y1="931" y2="886" class="net_23"/>
+  <line x1="1043" x2="1083" y1="886" y2="886" class="net_23"/>
+  <line x1="950" x2="1083" y1="951" y2="951" class="net_24"/>
+  </g>
+</svg>
